@@ -5,8 +5,6 @@ const pages = [
   { path: '/mps', label: 'Matrix Product States' },
   { path: '/dmrg', label: 'DMRG Algorithm' },
   { path: '/results', label: 'Results' },
-  { path: '/code', label: 'Code' },
-  { path: '/frontend', label: 'Frontend' },
 ]
 
 export default function Layout({ children }) {

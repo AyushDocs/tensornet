@@ -69,7 +69,7 @@ export default function ResultsPage() {
       </ResponsiveContainer>
 
       <p>
-        DMRG matches exact diagonalization to <strong>machine precision</strong> (10&zwj;&sup-;&zwj;&sup1;&zwj;&sup5;)
+        DMRG matches exact diagonalization to <strong>machine precision</strong> (10<sup>-15</sup>)
         for all tested system sizes. This validates that the implementation is correct.
       </p>
 

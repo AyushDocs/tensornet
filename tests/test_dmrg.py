@@ -23,3 +23,11 @@ print(f'DMRG ground state energy (N={N}): {energy:.10f}')
 print(f'Absolute error: {abs(energy - E0_exact):.2e}')
 print(f'Converged in {len(dmrg.energies)} sweeps')
 print(f'Energies: {dmrg.energies}')
+
+# Test expectation value calculation
+sz = np.array([[1.0, 0.0], [0.0, -1.0]], dtype=complex)
+for i in range(N):
+    ops = [sz if j == i else np.eye(2, dtype=complex) for j in range(N)]
+    val = mps_gs.expectation(ops)
+    print(f'<Z_{i}> = {val:.6f}')
+

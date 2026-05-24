@@ -25,10 +25,10 @@ src/tensornet/       # Python library
   utils.py           #   Entanglement entropy, SVD truncation
 
 notebooks/           # Jupyter notebooks
-  01-mps-basics      #   Build MPS, canonical form, overlap
-  02-ising-dmrg      #   DMRG ground state of Ising model
-  03-entanglement-entropy  #   Entropy vs bond dimension
-  04-validation      #   Compare DMRG vs exact diagonalization
+  01-AyushDocs-MPSBasics.ipynb   #   Build MPS, canonical form, overlap
+  02-AyushDocs-IsingDMRG.ipynb   #   DMRG ground state of Ising model
+  03-AyushDocs-EntanglementEntropy.ipynb #   Entropy vs bond dimension
+  04-AyushDocs-Validation.ipynb  #   Compare DMRG vs exact diagonalization
 ```
 
 ## Notebooks (run in order)

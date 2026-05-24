@@ -28,19 +28,17 @@ export default function FrontendPage() {
       </table>
 
       <h2>Project structure</h2>
-      <pre><code>{`site/
-  pages/          # Each file becomes a route
-    index.js      →  /
-    mps.js        →  /mps
-    dmrg.js       →  /dmrg
-    results.js    →  /results
-    code.js       →  /code
-    frontend.js   →  /frontend
-  components/
-    Layout.js     # Sidebar + global styles
-  public/         # Static assets (images, etc.)
-  next.config.js  # Static export config
-  package.json    # Dependencies`}</code></pre>
+      <p>
+        The frontend files are organized under the <code>frontend/</code> directory:
+      </p>
+      <ul>
+        <li><code>pages/</code> — each React file corresponds to a route (e.g., <code>mps.js</code> maps to <code>/mps</code>).</li>
+        <li><code>components/Layout.js</code> — manages the sidebar layout, styling, and global theme.</li>
+        <li><code>next.config.js</code> — configures the Next.js static export settings.</li>
+      </ul>
+      <p>
+        For the full project structure and files, see the <a href="https://github.com/AyushDocs/tensornet/tree/main/frontend" target="_blank" rel="noopener noreferrer">frontend source directory on GitHub</a>.
+      </p>
 
       <h2>Layout & navigation</h2>
       <p>
@@ -52,43 +50,18 @@ export default function FrontendPage() {
         <li>A <strong>content area</strong> with constrained width (860px) for readability</li>
       </ul>
       <p>
-        The sidebar is defined as a simple array in <code>Layout.js</code>:
+        The sidebar navigation links and routing paths are configured inside the layout component. You can view the layout configuration in <a href="https://github.com/AyushDocs/tensornet/blob/main/frontend/components/Layout.js" target="_blank" rel="noopener noreferrer">components/Layout.js on GitHub</a>.
       </p>
-      <pre><code>{`const pages = [
-  { path: '/', label: 'Overview' },
-  { path: '/mps', label: 'Matrix Product States' },
-  { path: '/dmrg', label: 'DMRG Algorithm' },
-  { path: '/results', label: 'Results' },
-  { path: '/code', label: 'Code' },
-  { path: '/frontend', label: 'Frontend' },
-]`}</code></pre>
 
       <h2>Static export</h2>
       <p>
-        Next.js's <code>output: 'export'</code> mode pre-renders every page at build time.
-        The result is a folder of plain HTML files that work without any server:
+        Next.js's <code>output: 'export'</code> mode pre-renders every page at build time. The build process compiles the pages router files into a self-contained static directory, allowing pages to load instantly without a server.
       </p>
-      <pre><code>{`npm run build
-# produces site/out/
-#   out/index.html
-#   out/mps.html
-#   out/dmrg.html
-#   out/results.html
-#   out/code.html
-#   out/frontend.html`}</code></pre>
 
       <h2>Charts</h2>
       <p>
-        The <a href="/results">Results page</a> uses <a href="https://recharts.org">Recharts</a>,
-        a declarative React charting library. Charts are composed as JSX elements:
+        The <a href="/results">Results page</a> uses <a href="https://recharts.org">Recharts</a>, a declarative React charting library, to render the DMRG simulation outputs. The charts are composed using high-level React elements mapping directly to data points.
       </p>
-      <pre><code>{`import { LineChart, Line, XAxis, YAxis } from 'recharts'
-
-<LineChart data={entropyData}>
-  <XAxis dataKey="D" />
-  <YAxis />
-  <Line type="monotone" dataKey="gapped" />
-</LineChart>`}</code></pre>
 
       <p>
         Data is embedded directly in the page source — no fetch calls, no loading states.
@@ -104,13 +77,8 @@ export default function FrontendPage() {
       </p>
 
       <h2>Running locally</h2>
-      <pre><code>{`cd site
-npm install
-npm run dev     # http://localhost:3000
-npm run build   # static export → out/`}</code></pre>
-
       <p>
-        The dev server includes hot reload — edit a page and see changes instantly in the browser.
+        To run the development server or build the static site locally, follow the instructions in the main project repository README.
       </p>
     </>
   )

@@ -92,6 +92,10 @@ class MPS:
             D = np.tensordot(t, A, axes=([0, 3], [0, 1]))
         return D[0, 0, 0]
 
+    def expectation(self, ops: List[np.ndarray]) -> float:
+        mpo = [op.reshape(1, 1, op.shape[0], op.shape[1]) for op in ops]
+        return np.real(self.expect_mpo(mpo))
+
     def mixed_canonical(self, center: int) -> 'MPS':
         tensors = [t.copy() for t in self.tensors]
         for i in range(center):

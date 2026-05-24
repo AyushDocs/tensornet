@@ -5,8 +5,8 @@ export default function MPSPage() {
 
       <h2>The problem</h2>
       <p>
-        A quantum state of <span className="math">N</span> spin-&frac12; particles needs <span className="math">2&zwj;&supN;</span>
-        amplitudes. For <span className="math">N=50</span>, that's about 10&zwj;&sup1;&zwj;&sup5; numbers —
+        A quantum state of <span className="math">N</span> spin-&frac12; particles needs <span className="math">2<sup>N</sup></span>
+        amplitudes. For <span className="math">N=50</span>, that's about 10<sup>15</sup> numbers —
         impossible to store on any classical computer.
       </p>
 
@@ -18,11 +18,13 @@ export default function MPSPage() {
 
       <h2>The MPS representation</h2>
       <p>
-        Instead of a single vector of size <span className="math">2&zwj;&supN;</span>, an MPS stores <span className="math">N</span>
+        Instead of a single vector of size <span className="math">2<sup>N</sup></span>, an MPS stores <span className="math">N</span>
         tensors, each of size at most <span className="math">D &times; 2 &times; D</span>:
       </p>
 
-      <pre><code>{`|ψ⟩ = Σ A₁[σ₁] A₂[σ₂] ... Aₙ[σₙ] |σ₁σ₂...σₙ⟩`}</code></pre>
+      <div className="highlight" style={{ textAlign: 'center', fontSize: '1.1rem', fontFamily: 'Times New Roman, serif', color: '#79c0ff' }}>
+        |&psi;&rang; = &Sigma; A<sub>1</sub>[&sigma;<sub>1</sub>] A<sub>2</sub>[&sigma;<sub>2</sub>] ... A<sub>n</sub>[&sigma;<sub>n</sub>] |&sigma;<sub>1</sub>&sigma;<sub>2</sub>...&sigma;<sub>n</sub>&rang;
+      </div>
 
       <p>
         The <span className="math">σ</span> indices are the <strong>physical</strong>
@@ -42,9 +44,9 @@ export default function MPSPage() {
         the entanglement between the two halves. Each bond has a dimension <span className="math">Dᵢ</span>:
       </p>
 
-      <pre><code>{`Site:   0      1      2      3     ...   N-1
+      <pre style={{ background: 'none', border: 'none', padding: '12px 0', fontFamily: 'monospace', color: '#8b949e', overflowX: 'auto' }}>{`Site:   0      1      2      3     ...   N-1
         ●──────●──────●──────●─── ... ──●
-Bond: 1    D₁     D₂     D₃     D₄   ...   1`}</code></pre>
+Bond: 1    D₁     D₂     D₃     D₄   ...   1`}</pre>
 
       <p>
         The first and last bonds are always 1 (nothing to the left of site 0 or the right of site N-1).
@@ -58,45 +60,30 @@ Bond: 1    D₁     D₂     D₃     D₄   ...   1`}</code></pre>
       </p>
 
       <ul>
-        <li><strong>Left-canonical form:</strong> Each tensor satisfies <span className="math">&Sigma;&zwj;&sigma; A&#x207D;&zwj;&sigma;&#x207E;† A&#x207D;&zwj;&sigma;&#x207E; = I</span>. Achieved by sweeping left→right with QR decomposition.</li>
-        <li><strong>Right-canonical form:</strong> Each tensor satisfies <span className="math">&Sigma;&zwj;&sigma; A&#x207D;&zwj;&sigma;&#x207E; A&#x207D;&zwj;&sigma;&#x207E;† = I</span>. Achieved by sweeping right→left with QR decomposition.</li>
+        <li><strong>Left-canonical form:</strong> Each tensor satisfies <span className="math">&Sigma;<sub>&sigma;</sub> A<sup>(&sigma;)&dagger;</sup> A<sup>(&sigma;)</sup> = I</span>. Achieved by sweeping left→right with QR decomposition.</li>
+        <li><strong>Right-canonical form:</strong> Each tensor satisfies <span className="math">&Sigma;<sub>&sigma;</sub> A<sup>(&sigma;)</sup> A<sup>(&sigma;)&dagger;</sup> = I</span>. Achieved by sweeping right→left with QR decomposition.</li>
       </ul>
 
       <p>
         Canonical forms are crucial for DMRG: they make the environment calculations simple and stable.
       </p>
 
-      <h2>Code</h2>
-      <pre><code>{`class MPS:
-    def __init__(self, tensors):
-        self.tensors = tensors  # list of (D_left, d, D_right) arrays
-
-    def left_canonicalize(self):
-        for i in range(N - 1):
-            Q, R = np.linalg.qr(A[i].reshape(D_left*d, D_right))
-            A[i] = Q.reshape(D_left, d, k)       # left-canonical
-            A[i+1] = R @ A[i+1]                   # absorb R → next site
-
-    def right_canonicalize(self):
-        for i in range(N-1, 0, -1):
-            Q, R = np.linalg.qr(A[i].reshape(D_left, d*D_right).T)
-            A[i] = Q.T.reshape(k, d, D_right)    # right-canonical
-            A[i-1] @= R.T                        # absorb → previous site`}</code></pre>
+      <h2>Implementation Details</h2>
+      <p>
+        The Matrix Product State representation, including canonicalization sweeps, is implemented from scratch using NumPy. You can explore the full implementation or experiment with it in Jupyter:
+      </p>
+      <ul>
+        <li>View the complete implementation in <a href="https://github.com/AyushDocs/tensornet/blob/main/src/tensornet/mps.py" target="_blank" rel="noopener noreferrer">mps.py on GitHub</a>.</li>
+        <li>Experiment with building and canonicalizing states in the <a href="https://github.com/AyushDocs/tensornet/blob/main/notebooks/01-AyushDocs-MPSBasics.ipynb" target="_blank" rel="noopener noreferrer">MPS Basics Notebook</a>.</li>
+      </ul>
 
       <h2>Computing expectation values</h2>
       <p>
-        The expectation <span className="math">&lang;&psi;|O|&psi;&rang;</span> is computed by
-        contracting the tensor network from left to right. The bra (conjugated MPS), operator,
-        and ket (MPS) are contracted site by site.
+        The expectation value <span className="math">&lang;&psi;|O|&psi;&rang;</span> is computed by contracting the tensor network from left to right, combining the bra (conjugated MPS), operator (MPO), and ket (MPS) site-by-site.
       </p>
-
-      <pre><code>{`def expect_mpo(self, mpo):
-    D = [[[1.0]]]  # (1, 1, 1) identity tensor
-    for A, W in zip(self.tensors, mpo):
-        D = contract(D, A.conj())    # add bra
-        D = contract(D, W)           # add MPO
-        D = contract(D, A)           # add ket
-    return D[0,0,0]`}</code></pre>
+      <p>
+        To see how this site-by-site tensor contraction is implemented, refer to the <code>expect_mpo</code> method in <a href="https://github.com/AyushDocs/tensornet/blob/main/src/tensornet/mps.py" target="_blank" rel="noopener noreferrer">mps.py on GitHub</a>.
+      </p>
     </>
   )
 }
