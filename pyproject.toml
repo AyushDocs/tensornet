@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "tensornet"
+version = "0.1.0"
+description = "Tensor Networks: MPS and DMRG for quantum many-body simulation"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+]
+
+[project.optional-dependencies]
+dev = [
+    "matplotlib>=3.7",
+    "jupyter>=1.0",
+    "notebook>=6.5",
+]
